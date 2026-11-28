@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RumahTangga — Anggaran Rumah Tangga Indonesia</title>
+<meta name="description" content="Kalkulator anggaran rumah tangga Indonesia dengan data nyata BPS dan UMP 2026: hitung pemasukan vs pengeluaran, jelajahi kategori belanja, dan rencanakan tabungan.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#/"><span class="brand-mark">Rp</span> RumahTangga</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#/" data-view="home">Beranda</a>
+      <a href="#/kalkulator" data-view="kalkulator">Kalkulator</a>
+      <a href="#/kategori" data-view="kategori">Kategori</a>
+      <a href="#/rencana" data-view="rencana">Rencana</a>
+      <a href="#/panduan" data-view="panduan">Panduan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ BERANDA ============ -->
+<section id="view-home">
+  <div class="hero">
+    <p class="kicker">Anggaran rumah tangga Indonesia · Data BPS &amp; UMP 2026</p>
+    <h1>Uang keluarga, terlihat jelas setiap rupiahnya.</h1>
+    <p class="lede">RumahTangga menghitung pemasukan melawan pengeluaran dengan angka nyata Indonesia — bukan contoh dari negeri lain. Mulai dari UMP daerahmu, bandingkan dengan rata-rata belanja BPS, lalu buat rencananya.</p>
+    <p class="cta-row">
+      <a class="btn primary" href="#/kalkulator">Hitung anggaran saya</a>
+      <a class="btn" href="#/kategori">Lihat data BPS</a>
+    </p>
+  </div>
+
+  <div class="stat-grid" aria-label="Angka kunci">
+    <article class="stat"><span class="stat-num">Rp5.729.876</span><span class="stat-label">UMP DKI Jakarta 2026 — tertinggi di Indonesia, naik 6,17% (Pemprov DKI, PP 49/2025)</span></article>
+    <article class="stat"><span class="stat-num">Rp1.650.000</span><span class="stat-label">Belanja rata-rata per orang per bulan (BPS Susenas, Maret 2026)</span></article>
+    <article class="stat"><span class="stat-num">50 : 50</span><span class="stat-label">Porsi makanan vs non-makanan nasional: Rp825.308 vs Rp831.974 per orang</span></article>
+    <article class="stat"><span class="stat-num">Rp470.921</span><span class="stat-label">Perumahan di Kab. Tanah Bumbu — item non-makanan terbesar menurut BPS</span></article>
+  </div>
+
+  <div class="two-col">
+    <article class="card">
+      <h2>Anggaran contoh: keluarga 4 orang</h2>
+      <p class="muted">Penghasilan awal = satu UMP DKI Jakarta 2026. Pengeluaran awal = contoh alokasi yang totalnya sama dengan angka BPS (Rp1.650.000 × 4 orang). Ubah semuanya di <a href="#/kalkulator">Kalkulator</a> — semua angka di sini dihitung langsung, bukan gambar.</p>
+      <dl class="money-grid">
+        <div><dt>Pemasukan</dt><dd class="money" id="homeIncome">—</dd></div>
+        <div><dt>Pengeluaran</dt><dd class="money" id="homeExpense">—</dd></div>
+        <div><dt>Sisa</dt><dd class="money" id="homeRemain">—</dd></div>
+      </dl>
+      <h3>Tiga pos terbesar</h3>
+      <ol id="topExpenses" class="top-list"><li>Memuat…</li></ol>
+      <p><a class="btn" href="#/kalkulator">Sesuaikan anggaran ini</a></p>
+    </article>
+    <article class="card">
+      <h2>Ke mana perginya uang itu?</h2>
+      <canvas id="homeDonut" width="360" height="260" role="img" aria-label="Diagram lingkaran pembagian pengeluaran contoh"></canvas>
+      <p class="muted small">Makanan jadi &amp; minuman adalah item makanan terbesar menurut BPS; perumahan adalah item non-makanan terbesar. Detailnya di <a href="#/kategori">Kategori</a>.</p>
+    </article>
+  </div>
+
+  <div class="two-col">
+    <article class="card">
+      <h2>Aturan 50 / 30 / 20</h2>
+      <p>Patokan praktis yang dipakai perencana keuangan: <strong>50%</strong> penghasilan untuk kebutuhan, <strong>30%</strong> untuk keinginan, <strong>20%</strong> untuk tabungan &amp; dana darurat. Kalkulator membandingkan anggaranmu dengan patokan ini secara langsung.</p>
+      <p><a href="#/panduan">Baca panduan lengkap →</a></p>
+    </article>
+    <article class="card">
+      <h2>Dana darurat dulu, baru keinginan</h2>
+      <p>Target dana darurat: <strong>3 bulan</strong> belanja kebutuhan untuk lajang, <strong>6 bulan</strong> untuk keluarga dengan anak. Hitung nominalnya dari belanja kebutuhanmu di <a href="#/rencana">Rencana</a>.</p>
+      <p><a class="btn" href="#/rencana">Buat rencana tabungan</a></p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ KALKULATOR ============ -->
+<section id="view-kalkulator" hidden>
+  <h1>Kalkulator anggaran rumah tangga</h1>
+  <p class="lede">Isi penghasilan dan pengeluaranmu. Semua total, grafik, dan saran dihitung langsung saat kamu mengetik — tidak ada angka yang ditempel.</p>
+
+  <div class="two-col">
+    <article class="card">
+      <h2>Penghasilan</h2>
+      <label class="field">Penghasilan bulanan (Rp)
+        <input type="number" id="incomeInput" min="0" step="1000" inputmode="numeric">
+      </label>
+      <label class="field">Pakai patokan cepat
+        <select id="presetSelect">
+          <option value="ump-jakarta">Satu UMP DKI Jakarta 2026 — Rp5.729.876</option>
+          <option value="dua-penghasilan">Dua penghasilan (contoh Rp9.500.000)</option>
+          <option value="ump-jateng">Satu UMP Jawa Tengah 2026 — Rp2.327.386</option>
+        </select>
+      </label>
+      <label class="field">Jumlah anggota keluarga
+        <input type="number" id="familyInput" min="1" max="12" step="1">
+      </label>
+      <p class="muted small" id="bpsCompare"></p>
+      <h2>Hasil</h2>
+      <dl class="money-grid">
+        <div><dt>Pemasukan</dt><dd class="money" id="calcIncome">—</dd></div>
+        <div><dt>Pengeluaran</dt><dd class="money" id="calcExpense">—</dd></div>
+        <div><dt>Sisa</dt><dd class="money" id="calcRemain">—</dd></div>
+      </dl>
+      <p class="verdict" id="calcVerdict"></p>
+      <p><button class="btn" id="resetBudget" type="button">Kembalikan ke contoh BPS</button></p>
+    </article>
+
+    <article class="card">
+      <h2>Pembagian pengeluaran</h2>
+      <canvas id="calcDonut" width="360" height="260" role="img" aria-label="Diagram lingkaran pembagian pengeluaran"></canvas>
+      <ul id="donutLegend" class="legend"></ul>
+    </article>
+  </div>
+
+  <article class="card">
+    <h2>Pengeluaran bulanan — ubah angkanya</h2>
+    <p class="muted">Contoh awal totalnya Rp6.600.000 = Rp1.650.000 (BPS, per orang) × 4 orang. Ganti dengan pengeluaranmu sendiri.</p>
+    <div id="expenseRows"></div>
+  </article>
+
+  <article class="card">
+    <h2>Kamu vs aturan 50 / 30 / 20</h2>
+    <canvas id="ruleBars" width="720" height="150" role="img" aria-label="Perbandingan kebutuhan, keinginan dan tabungan dengan patokan 50 30 20"></canvas>
+    <h3>Saran untuk anggaran ini</h3>
+    <ul id="adviceList" class="advice"></ul>
+  </article>
+</section>
+
+<!-- ============ KATEGORI ============ -->
+<section id="view-kategori" hidden>
+  <h1>Jelajahi kategori belanja — data BPS</h1>
+  <p class="lede">Angka di bawah ini berasal dari Survei Sosial Ekonomi Nasional (Susenas) BPS: nasional Maret 2026 dan rilis kabupaten/kota 2025. Bukan perkiraan kami.</p>
+  <h2>Indonesia, Maret 2026 (per orang per bulan)</h2>
+  <ul id="nationalSplit" class="fact-list"><li>Memuat…</li></ul>
+  <div id="categoryCards" class="cat-grid"></div>
+  <h2>Perbandingan antar daerah (Susenas 2025)</h2>
+  <div class="table-scroll">
+    <table id="regionTable" class="data-table"></table>
+  </div>
+  <p class="muted small">Sumber: BPS — Susenas Maret 2026 (nasional) dan publikasi BPS Kota Medan, Kab. Tanah Bumbu, Kab. Kepahiang, Kab. Indragiri Hulu, Kab. Bengkulu Selatan, Kab. Serang, Kab. Lampung Selatan (2025). Diperiksa 28 November 2026.</p>
+</section>
+
+<!-- ============ RENCANA ============ -->
+<section id="view-rencana" hidden>
+  <h1>Rencana tabungan &amp; dana darurat</h1>
+  <p class="lede">Tentukan target, lihat berapa lama tercapai dengan tabungan bulananmu — lalu hitung dana darurat dari belanja kebutuhanmu sendiri.</p>
+  <div class="two-col">
+    <article class="card">
+      <h2>Target tabungan</h2>
+      <label class="field">Nama target
+        <input type="text" id="goalName" value="Dana darurat keluarga" maxlength="60">
+      </label>
+      <label class="field">Target (Rp)
+        <input type="number" id="goalTarget" min="0" step="100000" value="10000000">
+      </label>
+      <label class="field">Tabungan per bulan (Rp)
+        <input type="number" id="goalMonthly" min="0" step="50000" value="500000">
+      </label>
+      <label class="field">Sudah terkumpul (Rp)
+        <input type="number" id="goalSaved" min="0" step="50000" value="2000000">
+      </label>
+      <p><button class="btn" id="useSurplus" type="button">Pakai sisa anggaran kalkulator sebagai tabungan bulanan</button></p>
+      <div id="goalResult" class="result" aria-live="polite"></div>
+    </article>
+    <article class="card">
+      <h2>Dana darurat</h2>
+      <p>Patokan perencana keuangan: 3 bulan belanja kebutuhan untuk lajang, 6 bulan untuk keluarga dengan anak.</p>
+      <label class="field">Belanja kebutuhan pokok per bulan (Rp)
+        <input type="number" id="essentialsInput" min="0" step="50000" value="4000000">
+      </label>
+      <p><button class="btn" id="essentialsPreset" type="button">Pakai total kebutuhan dari kalkulator</button></p>
+      <div id="fundResult" class="result" aria-live="polite"></div>
+      <h3>Contoh nyata</h3>
+      <p>Belanja kebutuhan Rp4.000.000/bulan → dana darurat 3 bulan Rp12.000.000, 6 bulan Rp24.000.000. Dengan menabung Rp500.000/bulan, target 6 bulan tercapai dalam 4 tahun — menabung Rp1.000.000/bulan memangkasnya jadi 2 tahun.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PANDUAN ============ -->
+<section id="view-panduan" hidden>
+  <h1>Panduan anggaran rumah tangga</h1>
+  <p class="lede">Lima langkah yang bisa dilakukan malam ini, dengan angka Indonesia sebagai patokannya.</p>
+  <article class="card">
+    <h2>1. Tulis semua pemasukan</h2>
+    <p>Gaji pokok, penghasilan sampingan, dan bantuan rutin — semuanya, setelah dipotong iuran wajib. Kalau penghasilanmu tidak tetap, pakai rata-rata tiga bulan terakhir.</p>
+    <h2>2. Kelompokkan pengeluaran jadi tiga</h2>
+    <p><strong>Kebutuhan</strong> (makan, rumah, listrik, transport, sekolah, kesehatan), <strong>keinginan</strong> (jajan, langganan, hiburan), dan <strong>tabungan</strong>. Patokan 50/30/20: 50% kebutuhan, 30% keinginan, 20% tabungan &amp; dana darurat.</p>
+    <h2>3. Bandingkan dengan rata-rata BPS</h2>
+    <p>Rata-rata orang Indonesia membelanjakan Rp1.650.000 per bulan (BPS, Maret 2026), separuh untuk makanan. Kalau porsi makananmu jauh di atas 55%, itu tanda penghasilan sedang tertekan — bukan tanda boros.</p>
+    <h2>4. Potong dari pos terbesar dulu</h2>
+    <p>Menurut BPS, makanan jadi &amp; minuman adalah item makanan terbesar dan perumahan adalah item non-makanan terbesar. Memasak bekal dan menegosiasi sewa memberi hasil lebih besar daripada memangkas kopi.</p>
+    <h2>5. Tabung di awal gajian</h2>
+    <p>Pindahkan tabungan ke rekening terpisah di hari gajian, sebelum uangnya tersentuh pos lain. Dana darurat 3–6 bulan belanja kebutuhan adalah target pertama sebelum investasi apa pun.</p>
+  </article>
+  <article class="card">
+    <h2>UMP 2026 — upah minimum provinsi</h2>
+    <p class="muted">Ditetapkan berdasarkan PP 49/2025 tentang Pengupahan; diumumkan Desember 2025, berlaku 1 Januari 2026. Rata-rata kenaikan nasional sekitar 6,5%.</p>
+    <div class="table-scroll">
+      <table id="umpTable" class="data-table"></table>
+    </div>
+  </article>
+  <article class="card">
+    <h2>Sumber data</h2>
+    <ul class="fact-list">
+      <li>BPS — Susenas Maret 2026: belanja rata-rata Rp1.650.000 per kapita/bulan; makanan Rp825.308, non-makanan Rp831.974.</li>
+      <li>BPS kabupaten/kota 2025: Medan, Tanah Bumbu, Kepahiang, Indragiri Hulu, Bengkulu Selatan, Serang, Lampung Selatan.</li>
+      <li>Pemprov DKI Jakarta (beritajakarta.id) &amp; PP 49/2025: UMP DKI Jakarta 2026 Rp5.729.876, naik 6,17%.</li>
+      <li>Aturan 50/30/20 dan dana darurat 3–6 bulan: patokan umum perencanaan keuangan, dilabeli sebagai patokan — bukan data BPS.</li>
+    </ul>
+    <p class="muted small">Semua angka diperiksa 28 November 2026. Iuran BPJS Kesehatan kelas III Rp35.000 per orang per bulan (2026).</p>
+  </article>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>RumahTangga</strong> — kalkulator anggaran rumah tangga Indonesia. Data: BPS Susenas &amp; UMP 2026 (PP 49/2025), diperiksa 28 November 2026. Semua perhitungan berjalan di perambanmu; tidak ada data yang dikirim ke mana pun.</p>
+  </div>
+</footer>
+</body>
+</html>
